@@ -11,4 +11,13 @@ public class Drink {
     private int calories;
 
     private double price;
+
+    @Override
+    public String toString() {
+        return "Drink{" +
+                "name='" + name + '\'' +
+                ", calories=" + calories +
+                ", price=" + price +
+                '}';
+    }
 }

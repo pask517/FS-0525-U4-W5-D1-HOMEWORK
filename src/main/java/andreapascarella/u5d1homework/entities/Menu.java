@@ -1,8 +1,6 @@
 package andreapascarella.u5d1homework.entities;
 
-import andreapascarella.u5d1homework.U5d1homeworkApplication;
 import lombok.Getter;
-import org.springframework.context.annotation.AnnotationConfigApplicationContext;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -10,45 +8,11 @@ import java.util.List;
 @Getter
 public class Menu {
 
-    private static List<Pizza> pizzas;
-    private static List<Topping> toppings;
-    private static List<Drink> drinks;
-    AnnotationConfigApplicationContext ctx = new AnnotationConfigApplicationContext(U5d1homeworkApplication.class);
-    Pizza margherita = (Pizza) ctx.getBean("Margherita");
-    Pizza pizzaWithWurstel = (Pizza) ctx.getBean("Wursterita");
-    Pizza pizzaWithSalami = (Pizza) ctx.getBean("Wursterita");
-    Topping cheese = (Topping) ctx.getBean("Cheese");
-    Topping ham = (Topping) ctx.getBean("Ham");
-    Topping onions = (Topping) ctx.getBean("Onions");
-    Topping wurstel = (Topping) ctx.getBean("Wurstel");
-    Topping salami = (Topping) ctx.getBean("Salami");
-    Drink lemonade = (Drink) ctx.getBean("Lemonade");
-    Drink water = (Drink) ctx.getBean("Water");
-    Drink wine = (Drink) ctx.getBean("Wine");
+    private List<Pizza> pizzas = new ArrayList<>();
+    private List<Topping> toppings = new ArrayList<>();
+    private List<Drink> drinks = new ArrayList<>();
 
     public Menu() {
-        pizzas = new ArrayList<>();
-        toppings = new ArrayList<>();
-        drinks = new ArrayList<>();
-        this.addPizzaToMenu(margherita);
-        this.addPizzaToMenu(pizzaWithWurstel);
-        this.addPizzaToMenu(pizzaWithSalami);
-        this.addToppingToMenu(cheese);
-        this.addToppingToMenu(ham);
-        this.addToppingToMenu(onions);
-        this.addToppingToMenu(wurstel);
-        this.addToppingToMenu(salami);
-        this.addDrinkToMenu(lemonade);
-        this.addDrinkToMenu(water);
-        this.addDrinkToMenu(wine);
-    }
-
-    public static String printallMenu() {
-        return "Menu{" +
-                "pizzas=" + pizzas +
-                ", toppings=" + toppings +
-                ", drinks=" + drinks +
-                '}';
     }
 
     public void addPizzaToMenu(Pizza pizza) {
@@ -63,5 +27,12 @@ public class Menu {
         drinks.add(drink);
     }
 
-
+    @Override
+    public String toString() {
+        return "Menu{" +
+                "pizzas=" + pizzas +
+                ", toppings=" + toppings +
+                ", drinks=" + drinks +
+                '}';
+    }
 }

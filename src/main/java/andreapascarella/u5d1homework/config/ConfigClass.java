@@ -1,6 +1,7 @@
 package andreapascarella.u5d1homework.config;
 
 import andreapascarella.u5d1homework.entities.Drink;
+import andreapascarella.u5d1homework.entities.Menu;
 import andreapascarella.u5d1homework.entities.Pizza;
 import andreapascarella.u5d1homework.entities.Topping;
 import org.springframework.context.annotation.Bean;
@@ -69,5 +70,22 @@ public class ConfigClass {
     @Bean(name = "Wine")
     public Drink getWine() {
         return new Drink("Wine(0,75l,13%)", 607, 7.49);
+    }
+
+    @Bean(name = "Menu")
+    public Menu getMenu() {
+        Menu menu = new Menu();
+        menu.addPizzaToMenu(this.getMargherita());
+        menu.addPizzaToMenu(this.getWurstelMargherita());
+        menu.addPizzaToMenu(this.getSalamiPizza());
+        menu.addToppingToMenu(this.getCheese());
+        menu.addToppingToMenu(this.getHam());
+        menu.addToppingToMenu(this.getOnions());
+        menu.addToppingToMenu(this.getWurstel());
+        menu.addToppingToMenu(this.getSalami());
+        menu.addDrinkToMenu(this.getLemonade());
+        menu.addDrinkToMenu(this.getWater());
+        menu.addDrinkToMenu(this.getWine());
+        return menu;
     }
 }
