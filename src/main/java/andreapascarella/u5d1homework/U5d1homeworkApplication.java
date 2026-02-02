@@ -6,8 +6,11 @@ import org.springframework.boot.autoconfigure.SpringBootApplication;
 @SpringBootApplication
 public class U5d1homeworkApplication {
 
-	public static void main(String[] args) {
-		SpringApplication.run(U5d1homeworkApplication.class, args);
-	}
+    public static void main(String[] args) {
+
+        SpringApplication.run(U5d1homeworkApplication.class, args);
+
+        
+    }
 
 }
